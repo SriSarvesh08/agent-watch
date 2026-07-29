@@ -83,7 +83,7 @@ def filter_tool_output(outputs: list, required_fields: list) -> list:
 
 def build_optimized_prompt(query: str) -> str:
     """Builds an optimized prompt using trimming, summarization, and filtering."""
-    prompt = f"System: You are a helpful assistant.\n\n"
+    prompt = "System: You are a helpful assistant.\n\n"
     
     prompt += "--- RELEVANT CONTEXT ---\n"
     prompt += retrieve_relevant_chunks(LARGE_DOCUMENT, query) + "\n\n"
@@ -122,7 +122,7 @@ if __name__ == "__main__":
     optimized_prompt = build_optimized_prompt(query)
     optimized_tokens = count_tokens(optimized_prompt)
     
-    print(f"\n--- TOKEN OPTIMIZATION RESULTS ---")
+    print("\n--- TOKEN OPTIMIZATION RESULTS ---")
     print(f"Before (Naive): {naive_tokens:,} tokens")
     print(f"After (Optimized): {optimized_tokens:,} tokens")
     

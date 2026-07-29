@@ -2,7 +2,7 @@ import time
 import json
 import logging
 from pydantic import BaseModel, ValidationError
-from typing import Optional
+
 
 # Setup structured logging
 logging.basicConfig(
@@ -35,7 +35,7 @@ def fetch_data_from_api_with_retry(user_id: int, max_retries: int = 3, timeout: 
                 return '{"name": "Bob", "age": 25}'
                 
             latency = time.time() - start_time
-            logger.info(f"Fetch successful", extra={"latency_ms": round(latency * 1000, 2)})
+            logger.info("Fetch successful", extra={"latency_ms": round(latency * 1000, 2)})
             return '{"name": "Charlie", "age": 35, "email": "charlie@example.com"}'
             
         except TimeoutError as e:

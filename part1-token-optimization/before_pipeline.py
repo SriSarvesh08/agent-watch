@@ -35,7 +35,7 @@ def count_tokens(text: str, model: str = "gpt-4") -> int:
 
 def build_prompt(query: str) -> str:
     """Builds a naive prompt including all context verbatim."""
-    prompt = f"System: You are a helpful assistant.\n\n"
+    prompt = "System: You are a helpful assistant.\n\n"
     
     prompt += "--- DOCUMENT CONTEXT ---\n"
     prompt += LARGE_DOCUMENT + "\n\n"
@@ -60,6 +60,6 @@ if __name__ == "__main__":
     
     token_count = count_tokens(prompt)
     
-    print(f"\n--- NAIVE PIPELINE RESULTS ---")
+    print("\n--- NAIVE PIPELINE RESULTS ---")
     print(f"Total Input Tokens: {token_count:,}")
     print("This pipeline stuffs all context into the prompt, leading to high latency and cost.")
